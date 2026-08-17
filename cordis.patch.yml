@@ -1,0 +1,11 @@
+# Distribution bundle patch: insert the dsh-alive plugin into a profile.
+# The plugin only registers the bundled skill and waits for agent/session-start;
+# it does not start any timer by itself.
+- insert:
+    - id: dsh-alive
+      name: '@deepseek-ai/dsh-alive'
+      config:
+        instanceDir: ''
+        instancesDir: 'digital-life'
+        goalText: '按照 pulse.md 持续执行心跳'
+        manual: true

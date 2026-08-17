@@ -1,0 +1,57 @@
+{
+  "inbox": {
+    "enabled": true,
+    "max_queue": 200,
+    "history_size": 500
+  },
+  "dedup": {
+    "enabled": true,
+    "window_seconds": 300
+  },
+  "rate_limit": {
+    "enabled": true,
+    "default": {
+      "window_seconds": 60,
+      "max_events": 10
+    },
+    "strategy": "drop",
+    "per_channel": {
+      "dialogue": {
+        "window_seconds": 60,
+        "max_events": 20
+      },
+      "vision": {
+        "window_seconds": 60,
+        "max_events": 5
+      },
+      "audio": {
+        "window_seconds": 60,
+        "max_events": 3
+      }
+    }
+  },
+  "retry": {
+    "enabled": true,
+    "max_attempts": 3,
+    "timeout_seconds": 10,
+    "backoff_seconds": 1
+  },
+  "degrade": {
+    "enabled": true,
+    "confidence": 0.0,
+    "deliver_degraded": true
+  },
+  "fusion": {
+    "enabled": true,
+    "window_seconds": 30
+  },
+  "audio_mcp": {
+    "enabled": false,
+    "server": "aether_speech",
+    "tool": "transcribe",
+    "command": null,
+    "args": [],
+    "timeout_seconds": 30,
+    "default_confidence": 0.9
+  }
+}

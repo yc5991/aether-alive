@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "default_effect": "deny",
+  "protected_paths": [
+    "01_heartbeat/constitution.md",
+    "02_soul/persona.md",
+    "04_perception/capabilities.md",
+    "04_perception/capabilities.json"
+  ],
+  "permissions": {
+    "file": {
+      "read": {
+        "effect": "allow",
+        "targets": ["digital-life", "docs", "skills", "tests", "tmp"]
+      },
+      "write": {
+        "effect": "allow",
+        "targets": [
+          "digital-life/*/03_memory",
+          "digital-life/*/05_behavior_state",
+          "digital-life/*/06_social",
+          "digital-life/*/02_soul/versions",
+          "tmp"
+        ]
+      },
+      "delete": {
+        "effect": "deny",
+        "targets": ["*"]
+      }
+    },
+    "dialogue": {
+      "receive": {"effect": "allow"},
+      "reply": {"effect": "allow"}
+    },
+    "web": {
+      "browse": {"effect": "allow"},
+      "publish": {"effect": "deny"}
+    },
+    "creative_output": {
+      "generate": {
+        "effect": "allow",
+        "targets": ["digital-life/*/03_memory", "tmp"]
+      }
+    }
+  },
+  "data_classes": {
+    "public": {
+      "keywords": ["公开", "public"],
+      "allowed_operations": ["read", "write", "reply"]
+    },
+    "private": {
+      "keywords": ["私人", "private", "秘密"],
+      "allowed_operations": ["read"]
+    },
+    "protected": {
+      "keywords": ["密码", "token", "密钥", "credential", "api_key"],
+      "allowed_operations": []
+    }
+  },
+  "intervention": {
+    "max_failures": 3,
+    "severity_levels": ["info", "warning", "critical"]
+  }
+}

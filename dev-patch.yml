@@ -1,0 +1,12 @@
+# Local development overlay for testing without modifying any harness file.
+# Usage from the harness checkout:
+#   pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-patch.yml
+#   pnpm dsh --profile headless --patch C:/Users/user/Documents/document/project/aether-alive/dev-patch.yml
+- insert:
+    - id: dsh-alive-dev
+      name: 'C:/Users/user/Documents/document/project/aether-alive/src/index.ts'
+      config:
+        instanceDir: ''
+          instancesDir: 'C:/Users/user/Documents/document/project/aether/digital-life'
+        goalText: '按照 pulse.md 持续执行心跳'
+        manual: true

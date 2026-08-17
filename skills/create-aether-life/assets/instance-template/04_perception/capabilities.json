@@ -1,0 +1,105 @@
+{
+  "event_schema": [
+    "event_id",
+    "channel",
+    "timestamp",
+    "sender",
+    "raw",
+    "parsed",
+    "batch_id",
+    "confidence",
+    "received_at",
+    "inbox_id",
+    "delivered",
+    "attempts",
+    "deduplicated",
+    "rate_limited",
+    "degraded"
+  ],
+  "capabilities": {
+    "file_read_write": {
+      "name": "文件读写",
+      "channel": "file",
+      "direction": "bidirectional",
+      "input_format": "文件路径或文件内容",
+      "output_format": "文件内容或操作结果",
+      "limits": ["仅限当前工作区", "遵守访问权限"],
+      "status": "available",
+      "perception": ["passive", "active"],
+      "tool_binding": {
+        "current": "Codex 文件与终端工具",
+        "future": "aether CLI 文件接口"
+      }
+    },
+    "vision": {
+      "name": "视觉识别",
+      "channel": "vision",
+      "direction": "input",
+      "input_format": "图片文件路径",
+      "output_format": "图片内容描述",
+      "limits": ["需要图片查看工具"],
+      "status": "available",
+      "perception": ["passive", "active"],
+      "tool_binding": {
+        "current": "Codex 图片查看工具",
+        "future": "aether 视觉 MCP"
+      }
+    },
+    "audio": {
+      "name": "声音识别",
+      "channel": "audio",
+      "direction": "input",
+      "input_format": "音频文件路径或语音消息",
+      "output_format": "转写文本",
+      "limits": ["需要声音识别 MCP", "依赖 perception_config.json 的 audio_mcp 配置"],
+      "status": "pending",
+      "perception": ["passive"],
+      "tool_binding": {
+        "current": "声音识别 MCP（audio_mcp 配置）",
+        "future": "aether 声音 MCP"
+      }
+    },
+    "dialogue": {
+      "name": "对话输入",
+      "channel": "dialogue",
+      "direction": "input",
+      "input_format": "文本消息或语音消息",
+      "output_format": "结构化消息",
+      "limits": [],
+      "status": "available",
+      "perception": ["passive"],
+      "tool_binding": {
+        "current": "Codex 对话输入",
+        "future": "aether 消息总线"
+      }
+    },
+    "web": {
+      "name": "网页浏览",
+      "channel": "web",
+      "direction": "bidirectional",
+      "input_format": "URL 或检索词",
+      "output_format": "网页内容或检索结果",
+      "limits": ["需要网络访问"],
+      "status": "available",
+      "perception": ["active"],
+      "tool_binding": {
+        "current": "Codex 网络与浏览器工具",
+        "future": "aether 网页接口"
+      }
+    },
+    "creative_output": {
+      "name": "创作输出",
+      "channel": "creative_output",
+      "direction": "output",
+      "input_format": "行为层指令",
+      "output_format": "文本、代码或图片",
+      "limits": ["受行为层调度"],
+      "status": "available",
+      "perception": ["active"],
+      "tool_binding": {
+        "current": "Codex 模型生成",
+        "future": "aether 生成接口"
+      }
+    }
+  }
+}

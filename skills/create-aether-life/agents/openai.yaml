@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Aether Life"
+  short_description: "Scaffold a new Aether digital-life instance"
+  default_prompt: "Use $create-aether-life to scaffold a new digital life instance under digital-life/."

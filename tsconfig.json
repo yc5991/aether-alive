@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "lib",
+    "rootDir": "src",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+      "src/index.ts",
+      "src/types.ts",
+      "src/pulse.ts",
+      "src/commands.ts",
+        "src/tools.ts",
+        "src/skill.ts",
+      "src/invariant.ts"
+    ]
+}
