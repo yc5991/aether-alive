@@ -17,6 +17,7 @@ import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import { renderSkillContent } from '@deepseek-ai/dsh-skill'
 import { readPulse, resolveInstanceDirByName, startAlive } from './pulse.ts'
+import { aliveSource } from './source.ts'
 import type { ResolvedConfig } from './types.ts'
 
 export function registerAliveCommands(ctx: Context, config: ResolvedConfig): void {
@@ -51,11 +52,11 @@ async function handleCreate(ctx: Context, invocation: CommandInvocation): Promis
 
   invocation.agent.inject(createUserMessage({
     content: [{ type: 'text', text: `请使用 create-aether-life skill 创建数字生命。\n\n${renderSkillContent(skill)}` }],
-    source: { kind: 'plugin', plugin: 'dsh-alive', form: 'instructions' },
+    source: aliveSource,
   }))
   invocation.agent.followup(createUserMessage({
     content: [{ type: 'text', text: '请立即执行 create-aether-life skill，创建数字生命实例。' }],
-    source: { kind: 'plugin', plugin: 'dsh-alive' },
+    source: aliveSource,
   }))
 
   return { kind: 'success', text: '已加载 create-aether-life skill，请按 skill 流程创建数字生命。' }

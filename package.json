@@ -1,69 +1,68 @@
-{
-  "name": "@deepseek-ai/dsh-alive",
-  "version": "0.1.0-rc.5",
-  "description": "Aether digital-life plugin: bundled create-aether-life skill, pulse.md heartbeat goal, and automatic context injection.",
-  "type": "module",
-  "main": "lib/index.js",
-  "types": "lib/types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib/types/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./invariant": {
-      "types": "./lib/types/invariant.d.ts",
-      "default": "./lib/invariant.js"
-    },
-    "./src/*": "./src/*",
-    "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib/index.js",
-    "lib/invariant.js",
-    "lib/types/**/*.d.ts",
-    "skills",
-    "cordis.patch.yml",
-    "README.md"
-  ],
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch",
-    "prepack": "npm run build",
-    "prepare": "npm run build"
-  },
-  "license": "MIT",
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
-  },
-  "dependencies": {
-    "@deepseek-ai/schemastery": "^0.1.0-rc.5"
-  },
-  "peerDependencies": {
-      "@deepseek-ai/dsh-commands": "^0.1.0-rc.5",
-      "@deepseek-ai/dsh-session": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-agent": "^0.1.0-rc.5",
-      "@deepseek-ai/dsh-tools": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-goal": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-invariants": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-llm": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-skill": "^0.1.0-rc.5",
-    "@deepseek-ai/cordis": "^0.1.0-rc.5"
-  },
-  "devDependencies": {
-      "@deepseek-ai/dsh-commands": "^0.1.0-rc.5",
-      "@deepseek-ai/dsh-session": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-agent": "^0.1.0-rc.5",
-      "@deepseek-ai/dsh-tools": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-goal": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-invariants": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-llm": "^0.1.0-rc.5",
-    "@deepseek-ai/dsh-skill": "^0.1.0-rc.5",
-    "@deepseek-ai/cordis": "^0.1.0-rc.5",
-    "@deepseek-ai/schemastery": "^0.1.0-rc.5",
-    "@types/node": "^22.20.0",
-    "typescript": "^6.0.3"
-  }
+﻿{
+    "name":  "@deepseek-ai/dsh-alive",
+    "version":  "0.1.0-rc.5",
+    "description":  "Aether digital-life plugin: bundled create-aether-life skill, pulse.md heartbeat goal, and automatic context injection.",
+    "type":  "module",
+    "main":  "lib/index.js",
+    "types":  "lib/index.d.ts",
+    "exports":  {
+                    ".":  {
+                              "types":  "./lib/index.d.ts",
+                              "default":  "./lib/index.js"
+                          },
+                    "./invariant":  {
+                                        "types":  "./lib/invariant.d.ts",
+                                        "default":  "./lib/invariant.js"
+                                    },
+                    "./cordis.patch.yml":  "./cordis.patch.yml",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "lib/*.js",
+                  "lib/*.d.ts",
+                  "skills",
+                  "cordis.patch.yml",
+                  "README.md",
+                  "LICENSE"
+              ],
+    "scripts":  {
+                    "build":  "tsc -p tsconfig.json",
+                    "dev":  "tsc -p tsconfig.json --watch",
+                    "prepack":  "npm run build",
+                    "prepare":  "npm run build"
+                },
+    "license":  "MIT",
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            },
+    "dependencies":  {
+                         "@deepseek-ai/schemastery":  "^3.19.0"
+                     },
+    "peerDependencies":  {
+                             "@deepseek-ai/dsh-commands":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-session":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-agent":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-tools":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-goal":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-invariants":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-llm":  "0.2.0-rc.2",
+                             "@deepseek-ai/dsh-skill":  "0.2.0-rc.2",
+                             "@deepseek-ai/cordis":  "~4.0.4"
+                         },
+    "devDependencies":  {
+                            "@deepseek-ai/dsh-commands":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-session":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-agent":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-tools":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-goal":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-invariants":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-llm":  "0.2.0-rc.2",
+                            "@deepseek-ai/dsh-skill":  "0.2.0-rc.2",
+                            "@deepseek-ai/cordis":  "~4.0.4",
+                            "@deepseek-ai/schemastery":  "^3.19.0",
+                            "@types/node":  "^22.20.0",
+                            "typescript":  "^6.0.2"
+                        }
 }

@@ -65,7 +65,7 @@ dsh plugin --profile demo add ./deepseek-ai-dsh-alive-0.1.0-rc.5.tgz
 ### 从本地目录安装
 
 ```sh
-dsh plugin --profile demo add C:/Users/user/Documents/document/project/aether-alive
+dsh plugin --profile demo add /path/to/aether-alive
 ```
 
 ### 本地开发测试
@@ -73,7 +73,7 @@ dsh plugin --profile demo add C:/Users/user/Documents/document/project/aether-al
 ```sh
 npm install
 npm run build
-pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-patch.yml
+pnpm dsh web --patch /path/to/aether-alive/dev-patch.yml
 ```
 
 ---
@@ -83,7 +83,7 @@ pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-p
 1. 启动 dsh：
 
 ```sh
-pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-patch.yml
+pnpm dsh web --patch /path/to/aether-alive/dev-patch.yml
 ```
 
 2. 创建数字生命：

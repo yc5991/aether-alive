@@ -1,0 +1,34 @@
+name: ci
+
+# The TypeScript plugin cannot be built on public CI yet: package.json pins
+# @deepseek-ai/* versions that are not published on the public npm registry and
+# the repo has no lockfile. This workflow therefore covers the Python skill,
+# which is stdlib-only and self-testing.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-skill:
+    name: Python skill (3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Syntax check
+        run: python -m compileall -q skills/create-aether-life/scripts
+
+      - name: Smoke test - scaffold, phase1, validate
+        run: |
+          cd skills/create-aether-life/scripts
+          python create_instance.py ci-life --path "$RUNNER_TEMP/digital-life"
+          python startup_lifecycle.py phase1 --instance "$RUNNER_TEMP/digital-life/ci-life"
+          python validate_startup_lifecycle.py "$RUNNER_TEMP/digital-life/ci-life"
+          python assign_behaviors.py --instance "$RUNNER_TEMP/digital-life/ci-life" \
+            --persona "$RUNNER_TEMP/digital-life/ci-life/02_soul/persona.md"
+          python validate_behavior.py "$RUNNER_TEMP/digital-life/ci-life"
