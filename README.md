@@ -1,5 +1,9 @@
 # @deepseek-ai/dsh-alive
 
+## 离线心跳演示
+
+运行 `python skills/create-aether-life/scripts/demo_heartbeat.py`。脚本从插件的六层模板创建 Orchard 示例，使用心跳日志接口写入三条预设事件，再按时间回放。加上 `--output ./example-life` 可保留实例目录，在编辑器里查看六层文件和运行记录。
+
 > Aether 数字生命插件 · 让 DeepSeek Harness 拥有“可创建、可启动、可持续心跳”的数字生命能力。
 
 `dsh-alive` 是一个自包含的 Cordis 插件，内置完整的 `create-aether-life` skill，并通过 `/alive create`、`/alive start <name>` 和模型工具 `alive_start` 驱动数字生命的创建与启动。
@@ -65,7 +69,7 @@ dsh plugin --profile demo add ./deepseek-ai-dsh-alive-0.1.0-rc.5.tgz
 ### 从本地目录安装
 
 ```sh
-dsh plugin --profile demo add C:/Users/user/Documents/document/project/aether-alive
+dsh plugin --profile demo add /path/to/aether-alive
 ```
 
 ### 本地开发测试
@@ -73,7 +77,7 @@ dsh plugin --profile demo add C:/Users/user/Documents/document/project/aether-al
 ```sh
 npm install
 npm run build
-pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-patch.yml
+pnpm dsh web --patch /path/to/aether-alive/dev-patch.yml
 ```
 
 ---
@@ -83,7 +87,7 @@ pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-p
 1. 启动 dsh：
 
 ```sh
-pnpm dsh web --patch C:/Users/user/Documents/document/project/aether-alive/dev-patch.yml
+pnpm dsh web --patch /path/to/aether-alive/dev-patch.yml
 ```
 
 2. 创建数字生命：

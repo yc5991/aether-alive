@@ -13,6 +13,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-goal'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { aliveSource } from './source.ts'
 import { DEFAULT_GOAL_TEXT, type Config, type ResolvedConfig } from './types.ts'
 
 const PULSE_RELATIVE_PATH = path.join('01_heartbeat', 'pulse.md')
@@ -129,11 +130,7 @@ export async function startAlive(ctx: Context, agent: Agent, config: ResolvedCon
 
   agent.inject(createUserMessage({
     content: [{ type: 'text', text: `[dsh-alive] 当前数字生命实例：${instanceDir}\n\n请按照以下 pulse.md 持续执行心跳：\n\n${pulse}` }],
-    source: {
-      kind: 'plugin',
-      plugin: 'dsh-alive',
-      form: 'instructions',
-    },
+    source: aliveSource,
   }))
 
   try {

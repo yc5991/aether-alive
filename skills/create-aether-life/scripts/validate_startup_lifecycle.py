@@ -37,7 +37,7 @@ AGENT_REFERENCE_PATHS = [
     "06_social/favorability.json",
 ]
 
-ACTION_WORDS = ["读取", "写入", "判断", "执行", "反馈", "检查", "确认", "更新", "选择"]
+ACTION_WORDS = ["读取", "写入", "判断", "执行", "反馈", "检查", "确认", "更新", "选择", "输出"]
 SOURCE_PATTERNS = [
     re.compile(r"^##\s*来源\s*$"),
     re.compile(r"^\s*\[1\]\s+"),

@@ -9,17 +9,11 @@
     "outDir": "lib",
     "rootDir": "src",
     "esModuleInterop": true,
+    "rewriteRelativeImportExtensions": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "rewriteRelativeImportExtensions": true,
     "types": ["node"]
   },
-  "include": [
-      "src/index.ts",
-      "src/types.ts",
-      "src/pulse.ts",
-      "src/commands.ts",
-        "src/tools.ts",
-        "src/skill.ts",
-      "src/invariant.ts"
-    ]
+  "include": ["src/**/*.ts"]
 }
